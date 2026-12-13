@@ -95,6 +95,7 @@ const SAY_PHRASE = {
     fire: 12,
     water: 13,
     aborted: 14,
+    closed: 15,
 };
 const SAY_PHRASE_OPTIONS = {
     [SAY_PHRASE.sharp_inside_deactivated]: 'opt_say_zero',
@@ -112,6 +113,7 @@ const SAY_PHRASE_OPTIONS = {
     [SAY_PHRASE.fire]: 'opt_say_fire',
     [SAY_PHRASE.water]: 'opt_say_water',
     [SAY_PHRASE.aborted]: 'opt_say_aborted',
+    [SAY_PHRASE.closed]: 'opt_say_closed',
 };
 /**
  * Matches a pattern against a state ID.
@@ -150,6 +152,8 @@ class Alarm extends utils.Adapter {
     notificationIds = [];
     /** State IDs of circuits that detect leaving during the activation countdown */
     leaveIds = [];
+    /** Circuits that were open when "sharp" or "sharp inside" began: their closing is announced */
+    openAtArming = new Set();
     /** State IDs for other alarm type 1 (e.g., fire) circuits */
     oneIds = [];
     /** State IDs for other alarm type 2 (e.g., water) circuits */
@@ -494,6 +498,13 @@ class Alarm extends utils.Adapter {
         this.setSchedules();
         await this.refreshLists();
         this.checkDoubles();
+        // after a restart in "sharp" or "sharp inside", the circuits still open are announced when closed
+        if (this.activated) {
+            this.openAtArming = new Set(this.getOpenIds(this.alarmIds));
+        }
+        else if (this.inside) {
+            this.openAtArming = new Set(this.getOpenIds(this.insideIds));
+        }
     }
     /**
      * Arms the alarm system in "sharp" (fully armed) mode.
@@ -545,6 +556,7 @@ class Alarm extends utils.Adapter {
         await this.setStateAsync('homekit.CurrentState', HOMEKIT_STATE.away_arm, true);
         await this.setStateAsync('homekit.TargetState', HOMEKIT_STATE.away_arm, true);
         await this.setStateAsync('use.list', USE_LIST.sharp, true);
+        this.openAtArming = new Set(this.getOpenIds(this.alarmIds));
         if (this.isAlarm) {
             await this.setStateAsync('status.activated_with_warnings', true, true);
             await this.setStateAsync('status.state', STATUS_STATE.activated_with_warnings, true);
@@ -555,6 +567,11 @@ class Alarm extends utils.Adapter {
             if (this.config.send_activated_with_warnings) {
                 this.messages(`${this.config.log_act_warn} ${this.namesAlarm}`);
             }
+            let say = this.config.text_activated_warnings ?? `${this.config.text_activated}. ${this.config.text_warning}`;
+            if (this.config.opt_say_names) {
+                say = `${say} ${this.namesAlarm}`;
+            }
+            this.sayIt(say, SAY_PHRASE.activated);
         }
         else {
             await this.setStateAsync('info.log', `${this.config.log_act}`, true);
@@ -576,6 +593,7 @@ class Alarm extends utils.Adapter {
     async disableSystem() {
         this.burgle = false;
         this.delayedTriggers.clear();
+        this.openAtArming.clear();
         this.clearAllTimers();
         this.clearAllPresenceTimer();
         if (this.activated || this.isPanic) {
@@ -1094,6 +1112,9 @@ class Alarm extends utils.Adapter {
             await this.leaving(id, state);
             return;
         }
+        if (this.openAtArming.has(id) && !this.isTrue(id, state, 'main')) {
+            await this.closedWhileArmed(id);
+        }
         if (this.alarmIds.includes(id) && this.activated && this.isTrue(id, state, 'main')) {
             if (!this.zone(id)) {
                 return;
@@ -1229,6 +1250,37 @@ class Alarm extends utils.Adapter {
             if (this.config.send_zone_three) {
                 this.messages(`${this.config.log_zone_three} ${name}`);
             }
+        }
+    }
+    /**
+     * A circuit that was open when "sharp" or "sharp inside" began is closed now, and from now on its opening is an
+     * alarm. Says so, writes it to the log and sends it. Once the last of them is closed in "sharp", the system is no
+     * longer "activated with warnings".
+     *
+     * @param id - State ID of the circuit that was closed
+     */
+    async closedWhileArmed(id) {
+        this.openAtArming.delete(id);
+        if ((!this.activated && !this.inside) || this.burgle || this.isPanic || !this.zone(id)) {
+            return;
+        }
+        const name = this.getName(id);
+        const text = `${this.config.log_closed ?? 'Geschlossen und überwacht:'} ${name}`;
+        await this.setStateAsync('info.log', text, true);
+        if (this.optLog) {
+            this.log.info(text);
+        }
+        if (this.activated ? this.config.send_closed !== false : this.config.send_closed_inside !== false) {
+            this.messages(text);
+        }
+        let say = this.config.text_closed ?? 'Geschlossen und überwacht:';
+        if (this.config.opt_say_names) {
+            say = `${say} ${name}`;
+        }
+        this.sayIt(say, SAY_PHRASE.closed);
+        if (this.activated && !this.openAtArming.size) {
+            await this.setStateAsync('status.activated_with_warnings', false, true);
+            await this.setStateAsync('status.state', STATUS_STATE.sharp, true);
         }
     }
     /**
@@ -1648,6 +1700,7 @@ class Alarm extends utils.Adapter {
             this.activated = false;
             this.inside = true;
             await this.sleepEnd();
+            this.openAtArming = new Set(this.getOpenIds(this.insideIds));
             if (this.isInside) {
                 let say = this.config.text_warning;
                 if (this.config.send_activation_warnings_inside) {
@@ -1734,6 +1787,7 @@ class Alarm extends utils.Adapter {
         }
         this.activated = false;
         this.nightRest = true;
+        this.openAtArming.clear();
         await this.insideEnds();
         if (this.optLog) {
             this.log.info(`${this.config.log_sleep_b}`);
@@ -2060,6 +2114,16 @@ class Alarm extends utils.Adapter {
                 void callback(false, tempArr);
             }
         }
+    }
+    /**
+     * Returns the circuits of the main table that are triggered (open) now, with their inverted logic: the same
+     * comparison as in {@link check}, which makes the lists of open circuits.
+     *
+     * @param ids - State IDs of the circuits to look at
+     * @returns The IDs of the circuits that are open
+     */
+    getOpenIds(ids) {
+        return ids.filter(id => (this.search(id, 'main') ? this.states[id] == false : !!this.states[id]));
     }
     /**
      * Resolves human-readable names for one or more circuit state IDs.

@@ -377,6 +377,15 @@
                     "xl": 4,
                     "label": "send_activated_with_warnings"
                 },
+                "send_closed": {
+                    "type": "checkbox",
+                    "xs": 12,
+                    "sm": 6,
+                    "md": 4,
+                    "lg": 4,
+                    "xl": 4,
+                    "label": "send_closed"
+                },
                 "send_activation_warnings": {
                     "type": "checkbox",
                     "xs": 12,
@@ -437,6 +446,15 @@
                     "lg": 4,
                     "xl": 4,
                     "label": "send_activation_warnings"
+                },
+                "send_closed_inside": {
+                    "type": "checkbox",
+                    "xs": 12,
+                    "sm": 6,
+                    "md": 4,
+                    "lg": 4,
+                    "xl": 4,
+                    "label": "send_closed"
                 },
                 "send_alarm_silent_inside": {
                     "type": "checkbox",
@@ -848,6 +866,13 @@
                         },
                         {
                             "type": "checkbox",
+                            "attr": "opt_say_closed",
+                            "title": { "en": "c" },
+                            "tooltip": "tt_say_c",
+                            "width": "40px"
+                        },
+                        {
+                            "type": "checkbox",
                             "attr": "opt_say_five",
                             "title": { "en": "5" },
                             "tooltip": "tt_say_5",
@@ -934,6 +959,15 @@
                     "xl": 12,
                     "label": "text_activated"
                 },
+                "text_activated_warnings": {
+                    "type": "text",
+                    "xs": 12,
+                    "sm": 12,
+                    "md": 12,
+                    "lg": 12,
+                    "xl": 12,
+                    "label": "text_activated_warnings"
+                },
                 "text_deactivated": {
                     "type": "text",
                     "xs": 12,
@@ -969,6 +1003,15 @@
                     "lg": 12,
                     "xl": 12,
                     "label": "text_warning"
+                },
+                "text_closed": {
+                    "type": "text",
+                    "xs": 12,
+                    "sm": 12,
+                    "md": 12,
+                    "lg": 12,
+                    "xl": 12,
+                    "label": "text_closed"
                 },
                 "text_changes": {
                     "type": "text",
@@ -1513,6 +1556,15 @@
                     "lg": 12,
                     "xl": 12,
                     "label": "log_act_warn"
+                },
+                "log_closed": {
+                    "type": "text",
+                    "xs": 12,
+                    "sm": 12,
+                    "md": 12,
+                    "lg": 12,
+                    "xl": 12,
+                    "label": "log_closed"
                 },
                 "log_deact": {
                     "type": "text",
