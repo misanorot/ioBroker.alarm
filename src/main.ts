@@ -2,6 +2,7 @@ import * as utils from '@iobroker/adapter-core';
 import * as schedule from 'node-schedule';
 import SunCalc from 'suncalc2';
 
+import { collectStateUsages, readStateUsagesRequest, type StateUsagesAnswer } from './lib/stateUsages';
 import type {
     SayItRow,
     AlarmAdapterConfig,
@@ -339,6 +340,52 @@ class Alarm extends utils.Adapter {
         this.on('ready', () => this.main());
         this.on('stateChange', (id: string, state: ioBroker.State | null | undefined) => this.onStateChange(id, state));
         this.on('unload', cb => this.onUnload(cb));
+        this.on('message', obj => this.onMessage(obj));
+    }
+
+    /**
+     * Answers the messages sent to the instance.
+     *
+     * `getStateUsages`: admin asks which states of other adapters the configuration uses
+     * (`common.supportedMessages.stateUsages`), for "used in" of its object browser.
+     *
+     * @param obj - The message
+     */
+    private onMessage(obj: ioBroker.Message): void {
+        if (!obj?.command) {
+            return;
+        }
+        switch (obj.command) {
+            case 'getStateUsages':
+                if (obj.callback) {
+                    this.sendTo(obj.from, obj.command, this.getStateUsages(obj.message), obj.callback);
+                }
+                break;
+            default:
+                if (obj.callback) {
+                    this.sendTo(obj.from, obj.command, { error: `Unknown command "${obj.command}"` }, obj.callback);
+                }
+        }
+    }
+
+    /**
+     * Which states of other adapters the configuration uses: the circuits, shortcuts, other alarms, zones, presence
+     * devices and speech outputs. The disabled rows too, as not active.
+     *
+     * @param message - `{ ids?, lang? }` of admin
+     */
+    private getStateUsages(message: unknown): StateUsagesAnswer {
+        try {
+            const { ids, lang } = readStateUsagesRequest(message);
+            const usages = collectStateUsages(this.config, {
+                ids,
+                lang: lang || this.language || 'en',
+                instanceObjectId: `system.adapter.${this.namespace}`,
+            });
+            return { version: 1, usages };
+        } catch (e) {
+            return { version: 1, usages: [], error: e instanceof Error ? e.message : String(e) };
+        }
     }
 
     /**

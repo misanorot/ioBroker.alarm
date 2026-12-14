@@ -39,6 +39,7 @@ Object.defineProperty(exports, "__esModule", { value: true });
 const utils = __importStar(require("@iobroker/adapter-core"));
 const schedule = __importStar(require("node-schedule"));
 const suncalc2_1 = __importDefault(require("suncalc2"));
+const stateUsages_1 = require("./lib/stateUsages");
 const STATUS_STATE = {
     deactivated: 'deactivated',
     sharp: 'sharp',
@@ -296,6 +297,51 @@ class Alarm extends utils.Adapter {
         this.on('ready', () => this.main());
         this.on('stateChange', (id, state) => this.onStateChange(id, state));
         this.on('unload', cb => this.onUnload(cb));
+        this.on('message', obj => this.onMessage(obj));
+    }
+    /**
+     * Answers the messages sent to the instance.
+     *
+     * `getStateUsages`: admin asks which states of other adapters the configuration uses
+     * (`common.supportedMessages.stateUsages`), for "used in" of its object browser.
+     *
+     * @param obj - The message
+     */
+    onMessage(obj) {
+        if (!obj?.command) {
+            return;
+        }
+        switch (obj.command) {
+            case 'getStateUsages':
+                if (obj.callback) {
+                    this.sendTo(obj.from, obj.command, this.getStateUsages(obj.message), obj.callback);
+                }
+                break;
+            default:
+                if (obj.callback) {
+                    this.sendTo(obj.from, obj.command, { error: `Unknown command "${obj.command}"` }, obj.callback);
+                }
+        }
+    }
+    /**
+     * Which states of other adapters the configuration uses: the circuits, shortcuts, other alarms, zones, presence
+     * devices and speech outputs. The disabled rows too, as not active.
+     *
+     * @param message - `{ ids?, lang? }` of admin
+     */
+    getStateUsages(message) {
+        try {
+            const { ids, lang } = (0, stateUsages_1.readStateUsagesRequest)(message);
+            const usages = (0, stateUsages_1.collectStateUsages)(this.config, {
+                ids,
+                lang: lang || this.language || 'en',
+                instanceObjectId: `system.adapter.${this.namespace}`,
+            });
+            return { version: 1, usages };
+        }
+        catch (e) {
+            return { version: 1, usages: [], error: e instanceof Error ? e.message : String(e) };
+        }
     }
     /**
      * Cleanup handler called when the adapter is being stopped.

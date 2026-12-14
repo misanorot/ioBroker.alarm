@@ -142,6 +142,10 @@
     "mode": "daemon",
     "type": "alarm",
     "compact": true,
+    "messagebox": true,
+    "supportedMessages": {
+      "stateUsages": true
+    },
     "tier": 2,
     "connectionType": "local",
     "dataSource": "poll",
