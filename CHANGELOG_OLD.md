@@ -138,6 +138,10 @@
 
 #### 0.0.8 (03.02.2020)
 * (misanorot) initial release
+## 5.1.0 (2026-10-27)
+* (@GermanBluefox) Added an alarm panel widget for vis-2 and for the devices adapter
+* (@GermanBluefox) States from the configuration whose object does not exist (e.g. of a deleted Echo) are no longer written, but reported once as a warning
+
 ## 5.0.2 (2026-09-28)
 * (@misanorot) fixed little issues at other alarms
 

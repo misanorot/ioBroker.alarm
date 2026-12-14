@@ -27,7 +27,7 @@ This adapter allows you to set up a home alarm system without extensive programm
     Placeholder for the next version (at the beginning of the line):
     ### **WORK IN PROGRESS**
 -->
-### **WORK IN PROGRESS**
+### 5.3.0 (2026-12-14)
 * (@GermanBluefox) Activation with open circuits now says which ones are still open (phrase 1). Closing such a circuit later is announced (new phrase "c"), logged and sent: it is monitored from then on. When the last one is closed, the system is no longer "activated with warnings"
 * (@GermanBluefox) Admin shows which states the circuits, shortcuts, other alarms, zones, presence devices and speech outputs use (message `getStateUsages`)
 
@@ -43,10 +43,6 @@ This adapter allows you to set up a home alarm system without extensive programm
 ### 5.1.1 (2026-10-28)
 * (@GermanBluefox) Alarm panel: today's log is shown as a list instead of one line with visible `<br>`
 * (@GermanBluefox) Devices tile: the size dialog no longer shows 2×2 while the tile is stored as 1×1; the panel adapts its buttons to 1×1 and 2×½ tiles
-
-### 5.1.0 (2026-10-27)
-* (@GermanBluefox) Added an alarm panel widget for vis-2 and for the devices adapter
-* (@GermanBluefox) States from the configuration whose object does not exist (e.g. of a deleted Echo) are no longer written, but reported once as a warning
 
 [Older changes](CHANGELOG_OLD.md)
 
