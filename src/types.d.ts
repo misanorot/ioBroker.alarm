@@ -246,6 +246,8 @@ export interface SayItRow {
     opt_say_fire: boolean;
     /** Option two: Announce phrase for other alarm type two / water ("text_two"). */
     opt_say_water: boolean;
+    /** Option c: Announce when a circuit open at activation is closed and monitored ("text_closed"). */
+    opt_say_closed?: boolean;
 }
 
 /**
@@ -375,6 +377,10 @@ export interface AlarmAdapterConfig {
     send_activation_warnings_night: boolean;
     /** Send notification when system is activated with warnings. */
     send_activated_with_warnings: boolean;
+    /** Send notification when a circuit open at activation is closed and monitored. */
+    send_closed?: boolean;
+    /** Send notification when a circuit open at sharp-inside activation is closed and monitored. */
+    send_closed_inside?: boolean;
     /** Send notification on silent alarm. */
     send_alarm_silent: boolean;
     /** Send notification on silent alarm in sharp-inside mode. */
@@ -392,6 +398,8 @@ export interface AlarmAdapterConfig {
 
     /** Phrase spoken after activation (option 1). */
     text_activated: string;
+    /** Phrase spoken after activation with open circuits, followed by their names (option 1). */
+    text_activated_warnings?: string;
     /** Phrase spoken after deactivation (option 2). */
     text_deactivated: string;
     /** Phrase spoken when activation fails (option 3). */
@@ -422,6 +430,8 @@ export interface AlarmAdapterConfig {
     text_two: string;
     /** Phrase spoken when activation is aborted (option x/14). */
     text_aborted: string;
+    /** Phrase spoken when a circuit open at activation is closed and monitored, followed by its name (option c/15). */
+    text_closed?: string;
 
     // ── Password ────────────────────────────────────────────────────────────
 
@@ -455,6 +465,8 @@ export interface AlarmAdapterConfig {
     log_warn_act: string;
     /** Log text: activated with warnings. */
     log_act_warn: string;
+    /** Log text: a circuit open at activation is closed and monitored. */
+    log_closed?: string;
     /** Log text: notice at activation with delay. */
     log_act_notice: string;
     /** Log text: alarm deactivated. */

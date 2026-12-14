@@ -27,6 +27,10 @@ This adapter allows you to set up a home alarm system without extensive programm
     Placeholder for the next version (at the beginning of the line):
     ### **WORK IN PROGRESS**
 -->
+### **WORK IN PROGRESS**
+* (@GermanBluefox) Activation with open circuits now says which ones are still open (phrase 1). Closing such a circuit later is announced (new phrase "c"), logged and sent: it is monitored from then on. When the last one is closed, the system is no longer "activated with warnings"
+* (@GermanBluefox) Admin shows which states the circuits, shortcuts, other alarms, zones, presence devices and speech outputs use (message `getStateUsages`)
+
 ### 5.2.1 (2026-11-16)
 * (@GermanBluefox) Added the short form of the web component manifests (tag, name, icon, size) to `common.webComponents`, so that hosts like Aura can list the components before the adapter is installed; the build writes it with `iob-web-components sync-io-package`
 
