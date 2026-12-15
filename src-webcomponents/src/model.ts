@@ -1,7 +1,7 @@
 /**
  * What the element draws, derived from the states and the configuration of one alarm instance.
  *
- * The same rules as `useAlarmModel` and `useAlarmConfig` in `src-shared/src/useAlarm.ts`, as plain functions: those
+ * The same rules as `useAlarmModel` and `useAlarmConfig` in `src-shared/src/useAlarm.tsx`, as plain functions: those
  * are React hooks typed against the `Connection` of gui-components, while here the base class of the element
  * subscribes the states. The state tree itself (`@alarm/states`) is shared, not copied.
  */

@@ -1,6 +1,6 @@
 /**
  * The icons of the panel: the same Material icons the vis-2 widget and the devices tile take from
- * `@mui/icons-material` (`src-shared/src/icons.ts`), as plain paths (Apache License 2.0), 24 x 24.
+ * `@mui/icons-material` (`src-shared/src/icons.tsx`), as plain paths (Apache License 2.0), 24 x 24.
  */
 import type { JSX } from 'react';
 
