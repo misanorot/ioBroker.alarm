@@ -1,8 +1,21 @@
 {
   "common": {
     "name": "alarm",
-    "version": "5.3.0",
+    "version": "5.4.0",
     "news": {
+      "5.4.0": {
+        "en": "Fixed password disarming during delayed activation (as well as night rest and panic) no longer falsely reporting a wrong password, and resetting the mode to disarmed when aborting delayed activation\nAlarm panel widgets (vis-2, devices tile, web component): added option to optionally hide the \"Night\" button (`showNight`)",
+        "de": "Behoben: Passwort-Deaktivierung bei verzögerter Aktivierung (sowie Nachtruhe und Panik), ohne falsche Passwörter zu melden und bei Abbruch der Aktivierung den Modus auf Deaktiviert zu setzen\nAlarm-Widgets (VIS-2, Gerätekachel, Webkomponente): Option zum Ausblenden der Nachttaste hinzugefügt",
+        "ru": "Исправлена ошибка: отключение пароля во время отложенной активации (а также во время ночного отдыха и паники), которое больше не сообщало ложное сообщение о неправильном пароле и переводило режим в режим «Отключено» при прерывании отложенной активации\nВиджеты панели сигнализации (vis-2, плитка устройств, веб-компонент): добавлена возможность опционально скрыть кнопку «Ночь» (`ShowNight`)",
+        "pt": "O desarmamento de senha fixa durante a ativação atrasada (bem como descanso noturno e pânico) não reporta mais uma senha errada e redefine o modo para desarmado ao abortar a ativação atrasada\nWidgets do painel de alarme (vis-2, bloco de dispositivos, componente web): opção adicional para ocultar o botão “Noite”",
+        "nl": "Wachtwoord opgelost: uitschakelen tijdens uitgestelde activering (evenals nachtrust en paniek), niet langer valselijk een verkeerd wachtwoord melden, en de modus opnieuw instellen op Uitgeschakeld wanneer de uitgestelde activering wordt afgebroken\nWidgets voor het alarmpaneel (vis-2, apparaattegel, webcomponent): optie toegevoegd om optioneel de „Night” -knop te verbergen (`ShowNight`)",
+        "fr": "Désactivation du mot de passe fixe en cas d'activation différée (repos nocturne et panique), arrêt du signalement d'un mot de passe erroné et remise en mode Désarmé en cas d'abandon\nWidgets du panneau d'alarme (vis-2, vignette des appareils, composant Web) : option permettant de masquer le bouton « Night » (« ShowNight »)",
+        "it": "Risolto il problema con il disinserimento della password durante l'attivazione ritardata (così come il riposo notturno e il panico) che non riportava più una password errata e la reimposta\nWidget del pannello di allarme (vis-2, device tile, web component): aggiunta opzione per nascondere il tasto «Notte»",
+        "es": "Se corrigió el desactivación de la contraseña durante la activación retrasada (así como el descanso nocturno y el pánico), ya no se informaba falsamente de una contraseña equivocada y se restablecía el modo a desarmado al abortar la activación retrasada\nWidgets del panel de alarmas (vis-2, icono de dispositivos, componente web): se ha añadido la opción de ocultar el botón «Noche» (`ShowNight`)",
+        "pl": "Naprawiono rozbrajanie hasła podczas opóźnionej aktywacji (a także nocnego odpoczynku i paniki), które przestało fałszywie zgłaszać złe hasło i resetować tryb do rozbrojenia podczas przerwania opóźnionej aktywacji\nWidżety panelu alarmowego (vis-2, kafelek urządzeń, komponent WWW): dodano opcję opcjonalnego ukrycia przycisku „Noc” (`ShowNight`)",
+        "uk": "Виправлено зняття пароля під час затримки активації (а також нічного відпочинку та паніки) більше не помилково повідомляє про неправильний пароль та скидання режиму для зняття зброї при перериванні затримки активації\nВіджети панелі сигналізації (vis-2, плитка пристроїв, веб-компонент): додана опція для необов'язкового приховування кнопки «Ніч» (`ShowNight`)",
+        "zh-cn": "修复了在延迟激活（以及夜间休息和恐慌）期间解除密码的问题，不会再错误地报告错误的密码，以及在中止延迟激活时将模式重置为解除武装的问题\n警报面板小部件（vis-2、设备图块、网络组件）：添加了可选择隐藏 “夜晚” 按钮（`ShowNight`）的选项"
+      },
       "5.3.0": {
         "en": "Activation with open circuits now says which ones are still open (phrase 1). Closing such a circuit later is announced (new phrase \"c\"), logged and sent: it is monitored from then on. When the last one is closed, the system is no longer \"activated with warnings\"\nAdmin shows which states the circuits, shortcuts, other alarms, zones, presence devices and speech outputs use (message `getStateUsages`)",
         "de": "Die Aktivierung mit offenen Leitungen sagt nun, welche noch offen sind (Satz 1). Ein späteres Schließen wird angekündigt (neuer Satz „c“), geloggt und gesendet: ab dann überwacht. Ist das letzte geschlossen, ist das System nicht mehr „warnbar“\nAdmin zeigt, welche Bundesstaaten Stromkreise, Alarme, Zonen, Präsenzgeräte und Sprachausgänge verwenden (Meldung `getStateUsages`)",
@@ -80,19 +93,6 @@
         "pl": "Dodano widżet panelu alarmowego dla vis-2 i adaptera urządzeń\nStany z konfiguracji, których obiekt nie istnieje (np. usuniętego Echa) nie są już zapisywane, ale zgłaszane raz jako ostrzeżenie",
         "uk": "Додано віджет панелі сигналізації для vis-2 і адаптера пристроїв\nСтани з конфігурації, об'єкт яких не існує (наприклад, видаленого Echo) більше не записуються, а повідомляються один раз як попередження",
         "zh-cn": "为 vis-2 和设备适配器添加了警报面板控件\n不再写入对象不存在的配置中的状态（例如已删除的 Echo），而是作为警告报告一次"
-      },
-      "5.0.2": {
-        "en": "fixed little issues at other alarms",
-        "de": "Probleme mit anderen Alarmen behoben",
-        "ru": "исправлены небольшие проблемы с другими аварийными сигналами",
-        "pt": "corrigiu erros em outros alarmes",
-        "nl": "kleine problemen opgelost bij andere alarmen",
-        "fr": "d'autres alarmes ont été corrigées",
-        "it": "risolti problemi con altri allarmi",
-        "es": "solucionó pequeños problemas en otras alarmas",
-        "pl": "naprawiono małe problemy w innych alarmach",
-        "uk": "виправлені невеликі проблеми при інших сигналах",
-        "zh-cn": "修复了其他警报器上的小问题"
       }
     },
     "titleLang": {
