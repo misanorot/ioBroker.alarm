@@ -1108,8 +1108,10 @@ class Alarm extends utils.Adapter {
             if (!state.val) {
                 return;
             }
-            if ((await this.checkMyPassword(state.val, 'use.disable_password')) && (this.activated || this.inside)) {
-                await this.countdown(false);
+            if (await this.checkMyPassword(state.val, 'use.disable_password')) {
+                if (this.activated || this.inside || this.nightRest || this.isPanic || this.timer) {
+                    await this.countdown(false);
+                }
                 return;
             }
             await this.handleWrongPassword(id);
@@ -2394,7 +2396,9 @@ class Alarm extends utils.Adapter {
                 this.timer = null;
                 await this.setStateAsync('status.activation_countdown', null, true);
                 await this.setStateAsync('status.gets_activated', false, true);
+                await this.setStateAsync('status.state', STATUS_STATE.deactivated, true);
                 await this.setStateAsync('status.state_list', STATE_LIST.activation_aborted, true);
+                await this.setStateAsync('use.list', USE_LIST.deactivated, true);
                 this.sayIt(this.config.text_aborted, SAY_PHRASE.aborted);
                 if (this.optLog) {
                     this.log.info(`${this.config.log_aborted}`);

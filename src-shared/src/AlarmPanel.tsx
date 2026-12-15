@@ -107,6 +107,7 @@ export interface AlarmPanelSettings {
     title?: string;
     showZones?: boolean;
     showDelay?: boolean;
+    showNight?: boolean;
     /** The button that lists the open circuits. */
     showCircuits?: boolean;
     /** The button that unfolds the indicators, the presence simulation and the panic button. */
@@ -138,6 +139,7 @@ export function AlarmPanel({
     title,
     showZones = true,
     showDelay = true,
+    showNight = true,
     showCircuits = true,
     showDetails = true,
     askPassword,
@@ -166,10 +168,10 @@ export function AlarmPanel({
 
     // The adapter answers a correct password by disarming, not by telling the panel so.
     useEffect(() => {
-        if (model.mode === 'off') {
+        if (model.mode === 'off' && !model.arming) {
             setPasswordOpen(false);
         }
-    }, [model.mode]);
+    }, [model.mode, model.arming]);
 
     const circuitGroups: CircuitGroup[] = [
         { key: 'alarm', label: I18n.t('alarm_circuits_alarm'), names: model.circuits.alarm },
@@ -179,8 +181,10 @@ export function AlarmPanel({
     ];
     const openCircuits = circuitGroups.reduce((count, group) => count + group.names.length, 0);
 
+    const modes = showNight ? MODES : MODES.filter(mode => mode !== 'night');
+
     const onMode = (mode: AlarmMode): void => {
-        if (mode === 'off' && askPassword && model.mode !== 'off') {
+        if (mode === 'off' && askPassword && (model.mode !== 'off' || model.arming)) {
             setPasswordOpen(true);
             return;
         }
@@ -274,18 +278,21 @@ export function AlarmPanel({
             <Box
                 sx={{
                     display: 'grid',
-                    // Four or two, never three and a stray one on a line of its own. The dense
-                    // buttons carry a smaller label, so they stay on one line much further down -
-                    // and a second row is what makes a short tile overflow.
-                    gridTemplateColumns: 'repeat(4, minmax(0, 1fr))',
-                    [`@container (max-width: ${dense ? 200 : 270}px)`]: {
-                        gridTemplateColumns: 'repeat(2, minmax(0, 1fr))',
-                    },
+                    // Four or two, never three and a stray one on a line of its own. When night is
+                    // hidden, three fill the row evenly; a 1x1 tile keeps only off and armed.
+                    gridTemplateColumns: `repeat(${modes.length}, minmax(0, 1fr))`,
+                    ...(modes.length === 4
+                        ? {
+                              [`@container (max-width: ${dense ? 200 : 270}px)`]: {
+                                  gridTemplateColumns: 'repeat(2, minmax(0, 1fr))',
+                              },
+                          }
+                        : {}),
                     [SMALL_TILE]: { gridTemplateColumns: 'repeat(2, minmax(0, 1fr))' },
                     gap: 1,
                 }}
             >
-                {MODES.map(mode => (
+                {modes.map(mode => (
                     <ModeButton
                         key={mode}
                         mode={mode}

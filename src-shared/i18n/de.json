@@ -52,6 +52,7 @@
     "alarm_show_zones": "Zonen anzeigen",
     "alarm_show_zones_help": "Zonen ohne Sensor werden nie angezeigt",
     "alarm_show_delay": "„Mit Verzögerung“ anzeigen",
+    "alarm_show_night": "„Nacht“ anzeigen",
     "alarm_show_circuits": "Meldekreis-Schaltfläche",
     "alarm_show_details": "Details-Schaltfläche",
     "alarm_ask_password": "Passwort zum Deaktivieren abfragen",

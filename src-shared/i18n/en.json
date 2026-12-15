@@ -52,6 +52,7 @@
     "alarm_show_zones": "Show zones",
     "alarm_show_zones_help": "Zones without a sensor are never shown",
     "alarm_show_delay": "Show \"with delay\"",
+    "alarm_show_night": "Show \"Night\"",
     "alarm_show_circuits": "Circuits button",
     "alarm_show_details": "Details button",
     "alarm_ask_password": "Ask for the password to disarm",

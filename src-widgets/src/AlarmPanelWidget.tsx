@@ -33,6 +33,7 @@ interface AlarmRxData {
     panelTitle: string;
     showZones: boolean;
     showDelay: boolean;
+    showNight: boolean;
     showCircuits: boolean;
     showDetails: boolean;
     askPassword: boolean;
@@ -88,6 +89,12 @@ export default class AlarmPanelWidget extends (window.visRxWidget as typeof VisR
                             default: true,
                         },
                         {
+                            name: 'showNight',
+                            label: 'show_night',
+                            type: 'checkbox',
+                            default: true,
+                        },
+                        {
                             name: 'showCircuits',
                             label: 'show_circuits',
                             type: 'checkbox',
@@ -131,8 +138,17 @@ export default class AlarmPanelWidget extends (window.visRxWidget as typeof VisR
     public renderWidgetBody(props: RxRenderWidgetProps): React.JSX.Element | React.JSX.Element[] | null {
         super.renderWidgetBody(props);
 
-        const { instance, panelTitle, showZones, showDelay, showCircuits, showDetails, askPassword, noCard } =
-            this.state.rxData;
+        const {
+            instance,
+            panelTitle,
+            showZones,
+            showDelay,
+            showNight,
+            showCircuits,
+            showDetails,
+            askPassword,
+            noCard,
+        } = this.state.rxData;
 
         const content = (
             <Box
@@ -157,6 +173,7 @@ export default class AlarmPanelWidget extends (window.visRxWidget as typeof VisR
                         title={panelTitle}
                         showZones={showZones !== false}
                         showDelay={showDelay !== false}
+                        showNight={showNight !== false}
                         showCircuits={showCircuits !== false}
                         showDetails={showDetails !== false}
                         askPassword={askPassword}

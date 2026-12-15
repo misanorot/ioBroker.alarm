@@ -24,6 +24,7 @@ export const MANIFEST_WORD_KEYS = [
     'alarm_show_zones',
     'alarm_show_zones_help',
     'alarm_show_delay',
+    'alarm_show_night',
     'alarm_show_circuits',
     'alarm_show_details',
     'alarm_ask_password',
@@ -87,6 +88,11 @@ export function buildManifest(
                 showDelay: {
                     type: 'checkbox',
                     label: word('alarm_show_delay'),
+                    default: true,
+                },
+                showNight: {
+                    type: 'checkbox',
+                    label: word('alarm_show_night'),
                     default: true,
                 },
                 showCircuits: {

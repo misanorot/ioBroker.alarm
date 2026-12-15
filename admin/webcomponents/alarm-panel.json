@@ -197,6 +197,23 @@
                 },
                 "default": true
             },
+            "showNight": {
+                "type": "checkbox",
+                "label": {
+                    "en": "Show \"Night\"",
+                    "de": "„Nacht“ anzeigen",
+                    "ru": "Показывать «Ночь»",
+                    "pt": "Mostrar \"Noite\"",
+                    "nl": "\"Nacht\" tonen",
+                    "fr": "Afficher « Nuit »",
+                    "it": "Mostrare \"Notte\"",
+                    "es": "Mostrar \"Noche\"",
+                    "pl": "Pokaż „Noc”",
+                    "uk": "Показувати «Ніч»",
+                    "zh-cn": "显示“夜间”"
+                },
+                "default": true
+            },
             "showCircuits": {
                 "type": "checkbox",
                 "label": {

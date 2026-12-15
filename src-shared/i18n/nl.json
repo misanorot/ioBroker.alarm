@@ -52,6 +52,7 @@
     "alarm_show_zones": "Zones tonen",
     "alarm_show_zones_help": "Zones zonder sensor worden nooit getoond",
     "alarm_show_delay": "\"Met vertraging\" tonen",
+    "alarm_show_night": "\"Nacht\" tonen",
     "alarm_show_circuits": "Knop meldkringen",
     "alarm_show_details": "Knop details",
     "alarm_ask_password": "Wachtwoord vragen bij deactiveren",

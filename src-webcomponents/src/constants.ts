@@ -78,6 +78,7 @@ export type AlarmSettings = {
     content?: string;
     showZones?: boolean;
     showDelay?: boolean;
+    showNight?: boolean;
     /** The button that lists the open circuits */
     showCircuits?: boolean;
     /** The button that unfolds the indicators, the presence simulation and the panic button */

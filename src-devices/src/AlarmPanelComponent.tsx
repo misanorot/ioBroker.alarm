@@ -47,6 +47,7 @@ interface AlarmTileSettings extends CustomWidgetPlugin {
     content?: TileContent;
     showZones?: boolean;
     showDelay?: boolean;
+    showNight?: boolean;
     showCircuits?: boolean;
     showDetails?: boolean;
     askPassword?: boolean;
@@ -146,6 +147,12 @@ export class AlarmPanelComponent extends WidgetGeneric<AlarmComponentState, Alar
                     showDelay: {
                         type: 'checkbox',
                         label: 'alarm_show_delay',
+                        default: true,
+                        sm: 12,
+                    },
+                    showNight: {
+                        type: 'checkbox',
+                        label: 'alarm_show_night',
                         default: true,
                         sm: 12,
                     },
@@ -285,6 +292,7 @@ function TileBody({ socket, settings, size, onArmedChange }: TileBodyProps): Rea
         title: settings.panelTitle,
         showZones: settings.showZones !== false,
         showDelay: settings.showDelay !== false,
+        showNight: settings.showNight !== false,
         showCircuits: settings.showCircuits !== false,
         showDetails: settings.showDetails !== false,
         askPassword: settings.askPassword,

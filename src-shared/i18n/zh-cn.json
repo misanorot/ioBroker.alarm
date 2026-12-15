@@ -52,6 +52,7 @@
     "alarm_show_zones": "显示区域",
     "alarm_show_zones_help": "没有传感器的区域始终不显示",
     "alarm_show_delay": "显示“延时布防”",
+    "alarm_show_night": "显示“夜间”",
     "alarm_show_circuits": "回路按钮",
     "alarm_show_details": "详细信息按钮",
     "alarm_ask_password": "撤防时要求输入密码",

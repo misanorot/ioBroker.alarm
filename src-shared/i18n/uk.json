@@ -52,6 +52,7 @@
     "alarm_show_zones": "Показувати зони",
     "alarm_show_zones_help": "Зони без датчика ніколи не показуються",
     "alarm_show_delay": "Показувати «Із затримкою»",
+    "alarm_show_night": "Показувати «Ніч»",
     "alarm_show_circuits": "Кнопка контурів",
     "alarm_show_details": "Кнопка деталей",
     "alarm_ask_password": "Запитувати пароль для зняття з охорони",

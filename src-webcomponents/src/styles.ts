@@ -260,6 +260,9 @@ button:disabled {
     grid-template-columns: repeat(4, minmax(0, 1fr));
     gap: 8px;
 }
+.modes.three {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+}
 .mode {
     display: flex;
     flex-direction: column;
@@ -540,17 +543,17 @@ button.chip.filled:hover {
 }
 /* four modes or two rows of two, never three and a stray one; the dense labels are smaller */
 @container alarm (max-width: 270px) {
-    .modes {
+    .modes:not(.three) {
         grid-template-columns: repeat(2, minmax(0, 1fr));
     }
 }
 @container alarm (max-width: 270px) and (max-height: 320px) {
-    .modes {
+    .modes:not(.three) {
         grid-template-columns: repeat(4, minmax(0, 1fr));
     }
 }
 @container alarm (max-width: 200px) {
-    .modes {
+    .modes:not(.three) {
         grid-template-columns: repeat(2, minmax(0, 1fr));
     }
 }

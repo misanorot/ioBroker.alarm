@@ -27,6 +27,10 @@ This adapter allows you to set up a home alarm system without extensive programm
     Placeholder for the next version (at the beginning of the line):
     ### **WORK IN PROGRESS**
 -->
+### **WORK IN PROGRESS**
+* (@misanorot) Fixed password disarming during delayed activation (as well as night rest and panic) no longer falsely reporting a wrong password, and resetting the mode to disarmed when aborting delayed activation
+* (@misanorot) Alarm panel widgets (vis-2, devices tile, web component): added option to optionally hide the "Night" button (`showNight`)
+
 ### 5.3.0 (2026-12-14)
 * (@GermanBluefox) Activation with open circuits now says which ones are still open (phrase 1). Closing such a circuit later is announced (new phrase "c"), logged and sent: it is monitored from then on. When the last one is closed, the system is no longer "activated with warnings"
 * (@GermanBluefox) Admin shows which states the circuits, shortcuts, other alarms, zones, presence devices and speech outputs use (message `getStateUsages`)

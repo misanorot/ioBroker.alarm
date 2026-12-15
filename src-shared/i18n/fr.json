@@ -52,6 +52,7 @@
     "alarm_show_zones": "Afficher les zones",
     "alarm_show_zones_help": "Les zones sans capteur ne sont jamais affichées",
     "alarm_show_delay": "Afficher « Avec délai »",
+    "alarm_show_night": "Afficher « Nuit »",
     "alarm_show_circuits": "Bouton des circuits",
     "alarm_show_details": "Bouton des détails",
     "alarm_ask_password": "Demander le mot de passe pour désactiver",

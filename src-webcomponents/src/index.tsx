@@ -131,7 +131,7 @@ class AlarmPanelElement extends IobWebComponent<AlarmSettings> {
         this.#view = view;
 
         // the adapter answers a correct password by disarming, not by telling the panel so
-        if (this.#closePassword && model.mode === 'off') {
+        if (this.#closePassword && model.mode === 'off' && !model.arming) {
             this.#closePassword();
         }
 
@@ -211,6 +211,7 @@ class AlarmPanelElement extends IobWebComponent<AlarmSettings> {
             title: settings.panelTitle || t('alarm_title'),
             showZones: settings.showZones !== false,
             showDelay: settings.showDelay !== false,
+            showNight: settings.showNight !== false,
             showCircuits: settings.showCircuits !== false,
             showDetails: settings.showDetails !== false,
             t,
@@ -218,7 +219,7 @@ class AlarmPanelElement extends IobWebComponent<AlarmSettings> {
                 if (this.editMode) {
                     return;
                 }
-                if (mode === 'off' && settings.askPassword && model.mode !== 'off') {
+                if (mode === 'off' && settings.askPassword && (model.mode !== 'off' || model.arming)) {
                     void this.#askPassword();
                 } else {
                     this.#write(instance, ID.useList, MODE_COMMAND[mode]);

@@ -52,6 +52,7 @@
     "alarm_show_zones": "Pokaż strefy",
     "alarm_show_zones_help": "Strefy bez czujnika nigdy nie są pokazywane",
     "alarm_show_delay": "Pokaż „Z opóźnieniem”",
+    "alarm_show_night": "Pokaż „Noc”",
     "alarm_show_circuits": "Przycisk obwodów",
     "alarm_show_details": "Przycisk szczegółów",
     "alarm_ask_password": "Pytaj o hasło przy rozbrajaniu",

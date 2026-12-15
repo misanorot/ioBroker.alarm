@@ -52,6 +52,7 @@
     "alarm_show_zones": "Mostrare le zone",
     "alarm_show_zones_help": "Le zone senza sensore non vengono mai mostrate",
     "alarm_show_delay": "Mostrare \"Con ritardo\"",
+    "alarm_show_night": "Mostrare \"Notte\"",
     "alarm_show_circuits": "Pulsante circuiti",
     "alarm_show_details": "Pulsante dettagli",
     "alarm_ask_password": "Chiedere la password per disattivare",

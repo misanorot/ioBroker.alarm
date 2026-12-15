@@ -33,6 +33,7 @@ export interface PanelProps {
     title: string;
     showZones: boolean;
     showDelay: boolean;
+    showNight: boolean;
     showCircuits: boolean;
     showDetails: boolean;
     t: Translate;
@@ -68,6 +69,7 @@ export function Panel(props: PanelProps): JSX.Element {
     const zones = getZones(model, config);
     const others = getOthers(model, config, number => t('alarm_other_alarm', number));
     const openCircuits = getGroups(model, config, t).reduce((count, group) => count + group.names.length, 0);
+    const modes = props.showNight ? MODES : MODES.filter(mode => mode !== 'night');
 
     return (
         <div className="panel">
@@ -134,8 +136,8 @@ export function Panel(props: PanelProps): JSX.Element {
                     </div>
                 ))}
 
-            <div className="modes">
-                {MODES.map(mode => (
+            <div className={`modes${modes.length === 3 ? ' three' : ''}`}>
+                {modes.map(mode => (
                     <button
                         key={mode}
                         type="button"

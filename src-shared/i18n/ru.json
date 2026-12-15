@@ -52,6 +52,7 @@
     "alarm_show_zones": "Показывать зоны",
     "alarm_show_zones_help": "Зоны без датчика не показываются",
     "alarm_show_delay": "Показывать «С задержкой»",
+    "alarm_show_night": "Показывать «Ночь»",
     "alarm_show_circuits": "Кнопка контуров",
     "alarm_show_details": "Кнопка подробностей",
     "alarm_ask_password": "Запрашивать пароль для снятия с охраны",
