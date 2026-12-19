@@ -38,6 +38,7 @@ import {
 import { I18n, DialogSelectID } from '@iobroker/gui-components';
 import { ConfigGeneric, type ConfigGenericProps, type ConfigGenericState } from '@iobroker/json-config';
 import type { PresenceRow } from './types';
+import StateValueInfo from './StateValueInfo';
 
 const DEFAULT_PRESENCE_ROW: PresenceRow = {
     enabled: true,
@@ -293,7 +294,7 @@ export default class PresenceTableComponent extends ConfigGeneric<ConfigGenericP
                 <DialogContent>
                     <Box sx={{ display: 'flex', flexDirection: 'column', gap: 2, pt: 1 }}>
                         {/* Name & Object-ID */}
-                        <Box sx={{ display: 'flex', gap: 2, alignItems: 'flex-end' }}>
+                        <Box sx={{ display: 'flex', gap: 2, alignItems: 'flex-start' }}>
                             <TextField
                                 label={I18n.t('presence_col_name')}
                                 value={editRow.name}
@@ -301,16 +302,22 @@ export default class PresenceTableComponent extends ConfigGeneric<ConfigGenericP
                                 variant="standard"
                                 fullWidth
                             />
-                            <TextField
-                                label="Object-ID"
-                                value={editRow.name_id}
-                                onChange={e => this.setEditField('name_id', e.target.value)}
-                                variant="standard"
-                                fullWidth
-                            />
+                            <Box sx={{ flex: 1, minWidth: 0 }}>
+                                <TextField
+                                    label="Object-ID"
+                                    value={editRow.name_id}
+                                    onChange={e => this.setEditField('name_id', e.target.value)}
+                                    variant="standard"
+                                    fullWidth
+                                />
+                                <StateValueInfo
+                                    socket={this.props.oContext.socket}
+                                    id={editRow.name_id}
+                                />
+                            </Box>
                             <Button
                                 variant="outlined"
-                                sx={{ minWidth: 0, px: 1 }}
+                                sx={{ minWidth: 0, px: 1, mt: 1.5 }}
                                 onClick={() => this.setState({ showSelectId: { context: 'dialog' } })}
                             >
                                 <MoreHoriz />
@@ -471,17 +478,23 @@ export default class PresenceTableComponent extends ConfigGeneric<ConfigGenericP
 
                         {/* Light sensor fields (only for 'light' mode) */}
                         {editRow.option_presence === 'light' && (
-                            <Box sx={{ display: 'flex', gap: 2, alignItems: 'flex-end' }}>
-                                <TextField
-                                    label={I18n.t('presence_lbl_light_trigger')}
-                                    value={editRow.presence_trigger_light}
-                                    onChange={e => this.setEditField('presence_trigger_light', e.target.value)}
-                                    variant="standard"
-                                    fullWidth
-                                />
+                            <Box sx={{ display: 'flex', gap: 2, alignItems: 'flex-start' }}>
+                                <Box sx={{ flex: 1, minWidth: 0 }}>
+                                    <TextField
+                                        label={I18n.t('presence_lbl_light_trigger')}
+                                        value={editRow.presence_trigger_light}
+                                        onChange={e => this.setEditField('presence_trigger_light', e.target.value)}
+                                        variant="standard"
+                                        fullWidth
+                                    />
+                                    <StateValueInfo
+                                        socket={this.props.oContext.socket}
+                                        id={editRow.presence_trigger_light}
+                                    />
+                                </Box>
                                 <Button
                                     variant="outlined"
-                                    sx={{ minWidth: 0, px: 1 }}
+                                    sx={{ minWidth: 0, px: 1, mt: 1.5 }}
                                     onClick={() => this.setState({ showSelectId: { context: 'dialog_light' } })}
                                 >
                                     <MoreHoriz />
@@ -628,6 +641,10 @@ export default class PresenceTableComponent extends ConfigGeneric<ConfigGenericP
                                                 <MoreHoriz fontSize="small" />
                                             </Button>
                                         </Box>
+                                        <StateValueInfo
+                                            socket={this.props.oContext.socket}
+                                            id={row.name_id}
+                                        />
                                     </TableCell>
                                     <TableCell
                                         align="right"

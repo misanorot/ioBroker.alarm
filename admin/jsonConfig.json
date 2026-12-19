@@ -631,7 +631,12 @@
                             "default": true
                         },
                         {
-                            "type": "objectId",
+                            "type": "custom",
+                            "url": "custom/customComponents.js",
+                            "name": "ConfigCustomAlarmSet/Components/ObjectIdComponent",
+                            "guiApi": 2,
+                            "bundlerType": "module",
+                            "i18n": true,
                             "attr": "name_id",
                             "title": "Object-ID",
                             "tooltip": "tt_name_id"
@@ -808,7 +813,12 @@
                             "default": true
                         },
                         {
-                            "type": "objectId",
+                            "type": "custom",
+                            "url": "custom/customComponents.js",
+                            "name": "ConfigCustomAlarmSet/Components/ObjectIdComponent",
+                            "guiApi": 2,
+                            "bundlerType": "module",
+                            "i18n": true,
                             "attr": "name_id",
                             "title": "Object-ID",
                             "tooltip": "tt_name_id"
@@ -1364,7 +1374,12 @@
                             "noTranslation": true
                         },
                         {
-                            "type": "objectId",
+                            "type": "custom",
+                            "url": "custom/customComponents.js",
+                            "name": "ConfigCustomAlarmSet/Components/ObjectIdComponent",
+                            "guiApi": 2,
+                            "bundlerType": "module",
+                            "i18n": true,
                             "attr": "name_id",
                             "title": "Object-ID",
                             "tooltip": "tt_short_name_id"
@@ -1428,7 +1443,12 @@
                             "default": true
                         },
                         {
-                            "type": "objectId",
+                            "type": "custom",
+                            "url": "custom/customComponents.js",
+                            "name": "ConfigCustomAlarmSet/Components/ObjectIdComponent",
+                            "guiApi": 2,
+                            "bundlerType": "module",
+                            "i18n": true,
                             "attr": "name_id",
                             "title": "Object-ID",
                             "tooltip": "tt_shortin_name_id"
@@ -1782,7 +1802,12 @@
                             "validatorNoSaveOnError": true
                         },
                         {
-                            "type": "objectId",
+                            "type": "custom",
+                            "url": "custom/customComponents.js",
+                            "name": "ConfigCustomAlarmSet/Components/ObjectIdComponent",
+                            "guiApi": 2,
+                            "bundlerType": "module",
+                            "i18n": true,
                             "attr": "name_id",
                             "title": "Object-ID",
                             "tooltip": "tt_name_id"
@@ -1828,7 +1853,12 @@
                             "default": true
                         },
                         {
-                            "type": "objectId",
+                            "type": "custom",
+                            "url": "custom/customComponents.js",
+                            "name": "ConfigCustomAlarmSet/Components/ObjectIdComponent",
+                            "guiApi": 2,
+                            "bundlerType": "module",
+                            "i18n": true,
                             "attr": "name_id",
                             "title": "Object-ID",
                             "tooltip": "tt_name_id"
@@ -1890,7 +1920,12 @@
                             "default": true
                         },
                         {
-                            "type": "objectId",
+                            "type": "custom",
+                            "url": "custom/customComponents.js",
+                            "name": "ConfigCustomAlarmSet/Components/ObjectIdComponent",
+                            "guiApi": 2,
+                            "bundlerType": "module",
+                            "i18n": true,
                             "attr": "name_id",
                             "title": "Object-ID",
                             "tooltip": "tt_name_id"
@@ -1938,7 +1973,12 @@
                             "default": true
                         },
                         {
-                            "type": "objectId",
+                            "type": "custom",
+                            "url": "custom/customComponents.js",
+                            "name": "ConfigCustomAlarmSet/Components/ObjectIdComponent",
+                            "guiApi": 2,
+                            "bundlerType": "module",
+                            "i18n": true,
                             "attr": "name_id",
                             "title": "Object-ID",
                             "tooltip": "tt_name_id"
@@ -1986,7 +2026,12 @@
                             "default": true
                         },
                         {
-                            "type": "objectId",
+                            "type": "custom",
+                            "url": "custom/customComponents.js",
+                            "name": "ConfigCustomAlarmSet/Components/ObjectIdComponent",
+                            "guiApi": 2,
+                            "bundlerType": "module",
+                            "i18n": true,
                             "attr": "name_id",
                             "title": "Object-ID",
                             "tooltip": "tt_name_id"
