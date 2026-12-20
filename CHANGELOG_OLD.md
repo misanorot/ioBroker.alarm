@@ -138,6 +138,9 @@
 
 #### 0.0.8 (03.02.2020)
 * (misanorot) initial release
+## 5.1.2 (2026-10-29)
+* (@GermanBluefox) feat: panel remembers whether the details are unfolded
+
 ## 5.1.1 (2026-10-28)
 * (@GermanBluefox) Alarm panel: today's log is shown as a list instead of one line with visible `<br>`
 * (@GermanBluefox) Devices tile: the size dialog no longer shows 2×2 while the tile is stored as 1×1; the panel adapts its buttons to 1×1 and 2×½ tiles

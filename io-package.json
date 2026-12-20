@@ -1,8 +1,21 @@
 {
   "common": {
     "name": "alarm",
-    "version": "5.4.0",
+    "version": "5.5.0",
     "news": {
+      "5.5.0": {
+        "en": "Admin shows below every object ID the current value of the state and how long ago it was updated last (live, details in the tooltip); an ID that does not exist or is no state is marked",
+        "de": "Admin zeigt unter jeder Objekt-ID den aktuellen Status und wie lange es her ist (live, Details im Tooltip); eine ID ohne Status ist markiert",
+        "ru": "Администратор показывает под каждым идентификатором объекта текущее значение состояния и время последнего обновления (в реальном времени, подробности во всплывающей подсказке); идентификатор, который не существует или не является состоянием, отмечен",
+        "pt": "Admin mostra abaixo de cada ID de objeto o valor atual do estado e há quanto tempo foi atualizado (ao vivo, detalhes na dica); um ID que não existe ou não é estado é marcado",
+        "nl": "De beheerder toont onder elk object-ID de huidige waarde van de staat en hoelang geleden deze voor het laatst is bijgewerkt (live, details in de tooltip); een ID die niet bestaat of geen staat is, wordt gemarkeerd",
+        "fr": "L'administrateur indique sous chaque identifiant d'objet la valeur actuelle de l'état et la date de sa dernière mise à jour (en direct, détails dans l'infobulle) ; un identifiant inexistant ou sans état est marqué",
+        "it": "L'amministratore mostra sotto ogni ID oggetto il valore attuale dello stato e l'ultimo aggiornamento (attivo, dettagli nel tooltip); è indicato un ID inesistente",
+        "es": "El administrador muestra debajo de cada ID de objeto el valor actual del estado y la última vez que se actualizó (en vivo, detalles en la descripción); se marca un ID que no existe o no es un estado",
+        "pl": "Administrator pokazuje pod każdym identyfikatorem obiektu bieżącą wartość stanu i to, jak dawno był ostatnio zaktualizowany (na żywo, szczegóły w etykiecie); identyfikator, który nie istnieje lub nie jest stanem, jest oznaczony",
+        "uk": "Адміністратор показує під кожним ідентифікатором об'єкта поточне значення стану та тривалість останнього оновлення (live, деталі в підказці); позначено ідентифікатор, який не існує або не має стану",
+        "zh-cn": "管理员在每个对象 ID 下方显示状态的当前值以及最近一次更新的时间（实时更新，详情在工具提示中）；标记了不存在或没有状态的 ID"
+      },
       "5.4.0": {
         "en": "Fixed password disarming during delayed activation (as well as night rest and panic) no longer falsely reporting a wrong password, and resetting the mode to disarmed when aborting delayed activation\nAlarm panel widgets (vis-2, devices tile, web component): added option to optionally hide the \"Night\" button (`showNight`)",
         "de": "Behoben: Passwort-Deaktivierung bei verzögerter Aktivierung (sowie Nachtruhe und Panik), ohne falsche Passwörter zu melden und bei Abbruch der Aktivierung den Modus auf Deaktiviert zu setzen\nAlarm-Widgets (VIS-2, Gerätekachel, Webkomponente): Option zum Ausblenden der Nachttaste hinzugefügt",
@@ -80,19 +93,6 @@
         "pl": "Panel alarmowy: dzisiejszy dziennik jest wyświetlany jako lista zamiast jednej linii z widocznymi <br>`\nPłytka urządzeń: okno dialogowe rozmiaru nie wyświetla już 2 × 2, podczas gdy płytka jest przechowywana jako 1 × 1; panel dostosowuje przyciski do płytek 1×1 i 2×½",
         "uk": "Панель сигналізації: сьогоднішній журнал відображається як список замість одного рядка з видимим <br>`\nПлитка пристроїв: у діалоговому вікні розміру більше не відображається 2 × 2, коли плитка зберігається як 1 × 1; панель адаптує свої кнопки до 1 × 1 та 2 × ½ плиток",
         "zh-cn": "警报面板：今天的日志显示为列表，而不是一行可见 <br>`\n设备图块：当图块存储为 1×1 时，大小对话框不再显示 2×2；面板将其按钮调整为 1×1 和 2×½ 图块"
-      },
-      "5.1.0": {
-        "en": "Added an alarm panel widget for vis-2 and for the devices adapter\nStates from the configuration whose object does not exist (e.g. of a deleted Echo) are no longer written, but reported once as a warning",
-        "de": "Alarm-Widget für VIS-2 und Geräteadapter hinzugefügt\nStatus der Konfiguration, deren Objekt nicht existiert (z. B. eines gelöschten Echos), werden nicht mehr angezeigt.",
-        "ru": "Добавлен виджет панели сигнализации для vis-2 и адаптера устройств\nСостояния конфигурации, объект которых не существует (например, удаленного Echo), больше не записываются, но выводятся один раз в виде предупреждения",
-        "pt": "Adicionou um widget de alarme para vis-2 e adaptador\nEstados da configuração cujo objeto não existe (ex: um Echo excluído) não são mais gravados, mas relatados como aviso",
-        "nl": "Een widget voor het alarmpaneel toegevoegd voor vis-2 en voor de adapter van het apparaat\nStatussen uit de configuratie waarvan het object niet bestaat (bijvoorbeeld van een verwijderde echo) worden niet langer geschreven, maar één keer gerapporteerd als waarschuwing",
-        "fr": "Ajout d'un widget d'alarme pour Vis-2 et pour l'adaptateur\nLes états de la configuration dont l'objet n'existe pas (par exemple si un Echo a été supprimé) ne sont plus écrits, mais signalés une fois",
-        "it": "Aggiunto un widget di allarme per vis-2 e adattatore\nGli stati della configurazione il cui oggetto non esiste (ad es. di un Echo eliminato) non sono più scritti, ma avvisati",
-        "es": "Se ha añadido un widget de alarma para la vis-2 y el adaptador de dispositivos\nLos estados de la configuración cuyo objeto no existe (por ejemplo, de un Echo eliminado) ya no se escriben, sino que se muestran una vez como aviso",
-        "pl": "Dodano widżet panelu alarmowego dla vis-2 i adaptera urządzeń\nStany z konfiguracji, których obiekt nie istnieje (np. usuniętego Echa) nie są już zapisywane, ale zgłaszane raz jako ostrzeżenie",
-        "uk": "Додано віджет панелі сигналізації для vis-2 і адаптера пристроїв\nСтани з конфігурації, об'єкт яких не існує (наприклад, видаленого Echo) більше не записуються, а повідомляються один раз як попередження",
-        "zh-cn": "为 vis-2 和设备适配器添加了警报面板控件\n不再写入对象不存在的配置中的状态（例如已删除的 Echo），而是作为警告报告一次"
       }
     },
     "titleLang": {

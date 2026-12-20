@@ -27,7 +27,7 @@ This adapter allows you to set up a home alarm system without extensive programm
     Placeholder for the next version (at the beginning of the line):
     ### **WORK IN PROGRESS**
 -->
-### **WORK IN PROGRESS**
+### 5.5.0 (2026-12-20)
 * (@GermanBluefox) Admin shows below every object ID the current value of the state and how long ago it was updated last (live, details in the tooltip); an ID that does not exist or is no state is marked
 
 ### 5.4.0 (2026-12-15)
@@ -43,9 +43,6 @@ This adapter allows you to set up a home alarm system without extensive programm
 
 ### 5.2.0 (2026-11-09)
 * (@GermanBluefox) Added the alarm panel as web component `<iob-alarm-panel>` for Aura and other hosts (`common.webComponents`)
-
-### 5.1.2 (2026-10-29)
-* (@GermanBluefox) feat: panel remembers whether the details are unfolded
 
 [Older changes](CHANGELOG_OLD.md)
 
