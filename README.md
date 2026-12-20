@@ -27,6 +27,9 @@ This adapter allows you to set up a home alarm system without extensive programm
     Placeholder for the next version (at the beginning of the line):
     ### **WORK IN PROGRESS**
 -->
+### **WORK IN PROGRESS**
+* (@GermanBluefox) Admin shows below every object ID the current value of the state and how long ago it was updated last (live, details in the tooltip); an ID that does not exist or is no state is marked
+
 ### 5.4.0 (2026-12-15)
 * (@misanorot) Fixed password disarming during delayed activation (as well as night rest and panic) no longer falsely reporting a wrong password, and resetting the mode to disarmed when aborting delayed activation
 * (@misanorot) Alarm panel widgets (vis-2, devices tile, web component): added option to optionally hide the "Night" button (`showNight`)
