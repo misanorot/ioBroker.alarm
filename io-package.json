@@ -358,6 +358,146 @@
   "objects": [],
   "instanceObjects": [
     {
+      "_id": "zone",
+      "type": "channel",
+      "common": {
+        "name": {
+          "en": "Zones",
+          "de": "Zonen",
+          "ru": "Зоны",
+          "pt": "Zonas",
+          "nl": "Zones",
+          "fr": "Zones",
+          "it": "Zone",
+          "es": "Zonas",
+          "pl": "Strefy",
+          "uk": "Зони",
+          "zh-cn": "区域"
+        }
+      },
+      "native": {}
+    },
+    {
+      "_id": "status",
+      "type": "channel",
+      "common": {
+        "name": {
+          "en": "Status",
+          "de": "Status",
+          "ru": "Статус",
+          "pt": "Estado",
+          "nl": "Status",
+          "fr": "Statut",
+          "it": "Stato",
+          "es": "Estado",
+          "pl": "Status",
+          "uk": "Статус",
+          "zh-cn": "状态"
+        }
+      },
+      "native": {}
+    },
+    {
+      "_id": "use",
+      "type": "channel",
+      "common": {
+        "name": {
+          "en": "Control",
+          "de": "Steuerung",
+          "ru": "Управление",
+          "pt": "Controle",
+          "nl": "Bediening",
+          "fr": "Commande",
+          "it": "Controllo",
+          "es": "Control",
+          "pl": "Sterowanie",
+          "uk": "Керування",
+          "zh-cn": "控制"
+        }
+      },
+      "native": {}
+    },
+    {
+      "_id": "presence",
+      "type": "channel",
+      "common": {
+        "name": {
+          "en": "Presence simulation",
+          "de": "Anwesenheitssimulation",
+          "ru": "Имитация присутствия",
+          "pt": "Simulação de presença",
+          "nl": "Aanwezigheidssimulatie",
+          "fr": "Simulation de présence",
+          "it": "Simulazione di presenza",
+          "es": "Simulación de presencia",
+          "pl": "Symulacja obecności",
+          "uk": "Імітація присутності",
+          "zh-cn": "存在模拟"
+        }
+      },
+      "native": {}
+    },
+    {
+      "_id": "homekit",
+      "type": "channel",
+      "common": {
+        "name": {
+          "en": "HomeKit",
+          "de": "HomeKit",
+          "ru": "HomeKit",
+          "pt": "HomeKit",
+          "nl": "HomeKit",
+          "fr": "HomeKit",
+          "it": "HomeKit",
+          "es": "HomeKit",
+          "pl": "HomeKit",
+          "uk": "HomeKit",
+          "zh-cn": "HomeKit"
+        }
+      },
+      "native": {}
+    },
+    {
+      "_id": "info",
+      "type": "channel",
+      "common": {
+        "name": {
+          "en": "Information",
+          "de": "Informationen",
+          "ru": "Информация",
+          "pt": "Informação",
+          "nl": "Informatie",
+          "fr": "Information",
+          "it": "Informazioni",
+          "es": "Información",
+          "pl": "Informacje",
+          "uk": "Інформація",
+          "zh-cn": "信息"
+        }
+      },
+      "native": {}
+    },
+    {
+      "_id": "other_alarms",
+      "type": "channel",
+      "common": {
+        "name": {
+          "en": "Other alarms",
+          "de": "Andere Alarme",
+          "ru": "Другие сигналы тревоги",
+          "pt": "Outros alarmes",
+          "nl": "Andere alarmen",
+          "fr": "Autres alarmes",
+          "it": "Altri allarmi",
+          "es": "Otras alarmas",
+          "pl": "Inne alarmy",
+          "uk": "Інші сигнали тривоги",
+          "zh-cn": "其他警报"
+        }
+      },
+      "native": {}
+    },
+    {
       "_id": "zone.one",
       "type": "state",
       "common": {

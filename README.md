@@ -27,6 +27,9 @@ This adapter allows you to set up a home alarm system without extensive programm
     Placeholder for the next version (at the beginning of the line):
     ### **WORK IN PROGRESS**
 -->
+### **WORK IN PROGRESS**
+* (@misanorot) Added missing parent channel objects (`zone`, `status`, `use`, `presence`, `homekit`, `info`, `other_alarms`) in `io-package.json` and ensured they are created on startup for existing instances (#492)
+
 ### 5.5.0 (2026-12-20)
 * (@GermanBluefox) Admin shows below every object ID the current value of the state and how long ago it was updated last (live, details in the tooltip); an ID that does not exist or is no state is marked
 

@@ -513,7 +513,27 @@ class Alarm extends utils.Adapter {
      * - Configures cron schedules for night rest and daily reset
      * - Refreshes circuit lists and checks for duplicate state usage
      */
+    /**
+     * Ensures parent container objects declared in `io-package.json` exist for upgraded instances.
+     */
+    private async ensureParentObjects(): Promise<void> {
+        const instanceObjects = this.ioPack?.instanceObjects;
+        if (!Array.isArray(instanceObjects)) {
+            return;
+        }
+        for (const obj of instanceObjects) {
+            if (obj?._id && (obj.type === 'channel' || obj.type === 'folder' || obj.type === 'device')) {
+                await this.setObjectNotExistsAsync(obj._id, {
+                    type: obj.type,
+                    common: obj.common,
+                    native: obj.native ?? {},
+                }).catch(e => this.log.warn(`Cannot ensure parent object "${obj._id}": ${e}`));
+            }
+        }
+    }
+
     private async main(): Promise<void> {
+        await this.ensureParentObjects();
         this.optLog = this.config.opt_log;
         this.shorts = this.config.shorts;
         this.shortsIn = this.config.shorts_in;
