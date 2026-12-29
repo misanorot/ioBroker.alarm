@@ -27,7 +27,7 @@ This adapter allows you to set up a home alarm system without extensive programm
     Placeholder for the next version (at the beginning of the line):
     ### **WORK IN PROGRESS**
 -->
-### **WORK IN PROGRESS**
+### 5.5.1 (2026-12-29)
 * (@misanorot) Added missing parent channel objects (`zone`, `status`, `use`, `presence`, `homekit`, `info`, `other_alarms`) in `io-package.json` and ensured they are created on startup for existing instances (#492)
 
 ### 5.5.0 (2026-12-20)
@@ -43,9 +43,6 @@ This adapter allows you to set up a home alarm system without extensive programm
 
 ### 5.2.1 (2026-11-16)
 * (@GermanBluefox) Added the short form of the web component manifests (tag, name, icon, size) to `common.webComponents`, so that hosts like Aura can list the components before the adapter is installed; the build writes it with `iob-web-components sync-io-package`
-
-### 5.2.0 (2026-11-09)
-* (@GermanBluefox) Added the alarm panel as web component `<iob-alarm-panel>` for Aura and other hosts (`common.webComponents`)
 
 [Older changes](CHANGELOG_OLD.md)
 

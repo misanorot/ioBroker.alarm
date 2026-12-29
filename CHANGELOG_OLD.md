@@ -138,6 +138,9 @@
 
 #### 0.0.8 (03.02.2020)
 * (misanorot) initial release
+## 5.2.0 (2026-11-09)
+* (@GermanBluefox) Added the alarm panel as web component `<iob-alarm-panel>` for Aura and other hosts (`common.webComponents`)
+
 ## 5.1.2 (2026-10-29)
 * (@GermanBluefox) feat: panel remembers whether the details are unfolded
 
