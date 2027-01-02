@@ -49,4 +49,4 @@ This adapter allows you to set up a home alarm system without extensive programm
 ## License
 [MIT License](LICENSE)
 
-Copyright (c) 2019-2026 misanorot <audi16v@gmx.de>
+Copyright (c) 2019-2027 misanorot <audi16v@gmx.de>
